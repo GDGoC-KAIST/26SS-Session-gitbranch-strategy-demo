@@ -14,7 +14,7 @@ lib/auth.ts
 
 The source files are small on purpose so branch and PR boundaries stay easy to inspect.
 
-## Demo Branches
+## Demo Branches And Paths
 
 | Branch | Goal | Base |
 | --- | --- | --- |
@@ -25,6 +25,7 @@ The source files are small on purpose so branch and PR boundaries stay easy to i
 | `feat/login-ui` | Add login form behavior on top of the API work | `feat/auth-api` |
 
 The three fix branches are stackable by design so reviewers can focus on one concern at a time.
+The giant AI branch exists to show how quickly review quality drops when generated edits spill into adjacent concerns.
 
 ## Good Vs Bad PR
 
@@ -69,6 +70,12 @@ The three fix branches are stackable by design so reviewers can focus on one con
 - Large AI branches create review debt and make regression hunting harder
 
 The `feat/login-full-ai` branch demonstrates these failure modes on purpose.
+
+## AI Review Smell Check
+
+- New files appear together with docs rewrites and unrelated cleanup
+- The branch headline says "login" but the diff contains refactors too
+- A reviewer has to read the whole repository to feel safe
 
 ## Demo Issues And PRs
 

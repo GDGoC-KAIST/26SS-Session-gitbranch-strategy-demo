@@ -1,12 +1,11 @@
-export type AuthResult =
-  | { ok: true; userId: string }
-  | { ok: false; error: string };
+import type { AuthResult, DemoUser } from "../types/auth";
 
-const demoUsers = [
+const demoUsers: DemoUser[] = [
   {
     email: "teacher@example.com",
     password: "branching-101",
     userId: "user-1",
+    displayName: "Branch Teacher",
   },
 ];
 
@@ -31,5 +30,10 @@ export function authenticateUser(email: string, password: string): AuthResult {
   return {
     ok: true,
     userId: match.userId,
+    displayName: match.displayName,
   };
+}
+
+export function buildSessionToken(userId: string): string {
+  return `demo-session-${userId}`;
 }
