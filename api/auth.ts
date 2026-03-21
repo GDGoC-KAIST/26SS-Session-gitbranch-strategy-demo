@@ -5,12 +5,20 @@ type LoginRequest = {
   password?: string;
 };
 
+type LoginResponseBody =
+  | {
+      ok: true;
+      message: string;
+      userId: string;
+    }
+  | {
+      ok: false;
+      message: string;
+    };
+
 type LoginResponse = {
   status: number;
-  body: {
-    ok: boolean;
-    message: string;
-  };
+  body: LoginResponseBody;
 };
 
 export function loginRoute(body: LoginRequest): LoginResponse {
