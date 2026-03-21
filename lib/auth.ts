@@ -10,14 +10,20 @@ const demoUsers: DemoUser[] = [
 ];
 
 export function normalizeEmail(value: string): string {
-  return value.trim().toLowerCase();
+  const normalizedValue = value.trim().toLowerCase();
+
+  return normalizedValue;
+}
+
+function passwordsMatch(storedPassword: string, inputPassword: string): boolean {
+  return storedPassword === inputPassword;
 }
 
 export function authenticateUser(email: string, password: string): AuthResult {
   const normalizedEmail = normalizeEmail(email);
 
   const match = demoUsers.find((user) => {
-    return user.email === normalizedEmail && user.password === password;
+    return user.email === normalizedEmail && passwordsMatch(user.password, password);
   });
 
   if (!match) {

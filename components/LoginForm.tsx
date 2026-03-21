@@ -1,14 +1,31 @@
+import type { LoginRequest } from "../types/auth";
+
 type LoginFormProps = {
   title?: string;
   disabled?: boolean;
+  submitting?: boolean;
+  statusMessage?: string;
+  submitLabel?: string;
+  initialEmail?: string;
 };
 
 export function LoginForm({
   title = "Sign in",
   disabled = false,
+  submitting = false,
+  statusMessage = "No submission yet.",
+  submitLabel = "Continue",
+  initialEmail = "teacher@example.com",
 }: LoginFormProps) {
+  const defaultValues: Partial<LoginRequest> = {
+    email: initialEmail,
+    rememberMe: true,
+  };
+
+  const buttonLabel = submitting ? "Signing in..." : submitLabel;
+
   return (
-    <form aria-label="login form">
+    <form aria-label="login form" data-state={submitting ? "submitting" : "idle"}>
       <h2>{title}</h2>
       <label htmlFor="email">Email</label>
       <input
@@ -16,7 +33,8 @@ export function LoginForm({
         name="email"
         type="email"
         placeholder="teacher@example.com"
-        disabled={disabled}
+        defaultValue={defaultValues.email}
+        disabled={disabled || submitting}
       />
       <label htmlFor="password">Password</label>
       <input
@@ -24,12 +42,23 @@ export function LoginForm({
         name="password"
         type="password"
         placeholder="branching-101"
-        disabled={disabled}
+        disabled={disabled || submitting}
       />
-      <button type="submit" disabled={disabled}>
-        Continue
+      <label htmlFor="rememberMe">
+        <input
+          id="rememberMe"
+          name="rememberMe"
+          type="checkbox"
+          defaultChecked={defaultValues.rememberMe}
+          disabled={disabled || submitting}
+        />
+        Keep me signed in
+      </label>
+      <button type="submit" disabled={disabled || submitting}>
+        {buttonLabel}
       </button>
-      <p>This is a static demo component. No runtime is required.</p>
+      <p role="status">{statusMessage}</p>
+      <p>This static form now includes UI behavior that should have been a separate PR.</p>
     </form>
   );
 }
