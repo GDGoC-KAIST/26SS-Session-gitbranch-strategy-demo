@@ -122,6 +122,7 @@ They use issue numbers `#1`, `#2`, and `#3` so the branch history and the writte
 - Start with `feat/login-full-ai` to show what not to do.
 - Then contrast it with `feat/login-api`.
 - Finish with the stacked branches to show how to recover a giant branch into reviewable PRs.
+- Do not merge the giant AI branch in a real project. Use it only as a discussion artifact.
 
 ## Rehearsal Materials
 

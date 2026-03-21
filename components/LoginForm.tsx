@@ -57,7 +57,9 @@ export function LoginForm({
       <button type="submit" disabled={disabled || submitting}>
         {buttonLabel}
       </button>
-      <p role="status">{statusMessage}</p>
+      <p role="status" aria-live="polite">
+        {statusMessage}
+      </p>
       <p>This static form now includes UI behavior that should have been a separate PR.</p>
     </form>
   );

@@ -28,11 +28,15 @@ export function loginRoute(body: LoginRequest): LoginResponse {
     };
   }
 
+  const message = rememberMe
+    ? "Login successful. Session will persist."
+    : "Login successful.";
+
   return {
     status: 200,
     body: {
       ok: true,
-      message: "Login successful.",
+      message,
       userId: result.userId,
       displayName: result.displayName,
       token: buildSessionToken(result.userId),
