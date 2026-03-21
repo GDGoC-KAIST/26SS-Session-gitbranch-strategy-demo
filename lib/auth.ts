@@ -1,8 +1,6 @@
-export type AuthResult =
-  | { ok: true; userId: string }
-  | { ok: false; error: string };
+import type { AuthResult, DemoUser } from "../types/auth";
 
-const demoUsers = [
+const demoUsers: DemoUser[] = [
   {
     email: "teacher@example.com",
     password: "branching-101",
