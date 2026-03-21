@@ -1,27 +1,38 @@
 import { authenticateUser } from "../lib/auth";
-
-type LoginRequest = {
-  email?: string;
-  password?: string;
-};
-
-type LoginResponse = {
-  status: number;
-  body: {
-    ok: boolean;
-    message: string;
-  };
-};
+import type { LoginRequest, LoginResponse } from "../types/auth";
 
 export function loginRoute(body: LoginRequest): LoginResponse {
-  void authenticateUser;
-  void body;
+  const email = body.email?.trim();
+  const password = body.password;
+
+  if (!email || !password) {
+    return {
+      status: 400,
+      body: {
+        ok: false,
+        message: "Email and password are required.",
+      },
+    };
+  }
+
+  const result = authenticateUser(email, password);
+
+  if (!result.ok) {
+    return {
+      status: 401,
+      body: {
+        ok: false,
+        message: result.error,
+      },
+    };
+  }
 
   return {
-    status: 501,
+    status: 200,
     body: {
-      ok: false,
-      message: "Login API is not implemented on main.",
+      ok: true,
+      message: "Login successful.",
+      userId: result.userId,
     },
   };
 }
