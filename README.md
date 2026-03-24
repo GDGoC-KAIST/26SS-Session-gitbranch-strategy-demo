@@ -115,3 +115,8 @@ They use issue numbers `#1`, `#2`, and `#3` so the branch history and the writte
 - Start with `feat/login-full-ai` to show what not to do.
 - Then contrast it with `feat/login-api`.
 - Finish with the stacked branches to show how to recover a giant branch into reviewable PRs.
+
+## Rehearsal Materials
+
+- Korean 5-minute talk track: `docs/presentation-script-ko.md`
+- Guided terminal rehearsal: `bash scripts/rehearse-demo.sh`
